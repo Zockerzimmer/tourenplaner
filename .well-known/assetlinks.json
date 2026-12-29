@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "at.tourenplaner.app",
+   "sha256_cert_fingerprints": [
+    "44:1E:C0:4A:01:A6:6E:06:1D:74:2C:74:45:96:FB:18:0F:CA:97:E4:A8:6C:4D:10:B7:4E:70:A2:80:B8:27:B4"
+   ]
+  }
+ }
+]
