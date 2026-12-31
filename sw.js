@@ -1,5 +1,5 @@
-// Speichert die Seite fuer den Start ohne Internet. Fassung 542106290205
-const N='touren-f1-542106290205',L=['./','blitzer-schweiz.js','symbol-192.png','symbol-512.png','maske-192.png','maske-512.png','manifest.webmanifest'];
+// Speichert die Seite fuer den Start ohne Internet. Fassung 1ef292f519f5
+const N='touren-f1-1ef292f519f5',L=['./','blitzer-schweiz.js','symbol-192.png','symbol-512.png','maske-192.png','maske-512.png','manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(L.map(u=>new Request(u,{cache:'reload'})))).then(async()=>{const K=(await caches.keys()).filter(k=>k.startsWith('touren-')&&k!==N);if(K.length&&!K.some(k=>k.startsWith('touren-f1-')))await(await caches.open(N)).add('grund-05955d8619f0e43f.bin')}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(K=>Promise.all(K.filter(k=>k.startsWith('touren-')&&k!==N).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||/\.apk$|\/\.well-known\//.test(u.pathname))return;e.respondWith(caches.open(N).then(c=>c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});
